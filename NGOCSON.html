@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio Hồng Son & Hồng Ngọc</title>
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+}
+
+/* MENU */
+nav {
+    background: rgba(0,0,0,0.7);
+    position: fixed;
+    width: 100%;
+    top:0;
+    z-index:1000;
+    text-align:center;
+}
+nav a {
+    color:white;
+    padding:15px;
+    display:inline-block;
+    text-decoration:none;
+}
+nav a:hover {
+    background:#3498db;
+}
+
+.banner {
+    height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('ngocson.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    text-align:center;
+}
+.banner h1 {
+    font-size:50px;
+}
+
+section {
+    padding:80px 20px;
+    display:none;
+    animation: fade 0.5s;
+}
+.active { display:block; }
+
+@keyframes fade {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+.card {
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    text-align:center;
+}
+.card img {
+    width:160px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+h2 {
+    color:#2c3e50;
+}
+h3 {
+    color:#3498db;
+    margin-top:20px;
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:15px;
+}
+.gallery img {
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.gallery img:hover {
+    transform:scale(1.05);
+}
+
+#lightbox {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+#lightbox img {
+    max-width:80%;
+    max-height:80%;
+    border-radius:10px;
+}
+
+footer {
+    text-align:center;
+    padding:20px;
+    background:#2c3e50;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a onclick="showPage('home')">Trang chủ</a>
+<a onclick="showPage('son')">Hồng Son</a>
+<a onclick="showPage('ngoc')">Hồng Ngọc</a>
+<a onclick="showPage('gallery')">Ảnh</a>
+<a onclick="showPage('contact')">Liên hệ</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active banner">
+<div>
+<h1>Hồng Son & Hồng Ngọc</h1>
+<p>Portfolio cá nhân | Trẻ trung - Năng động - Nhiệt huyết</p>
+</div>
+</section>
+
+<!-- HỒNG SON -->
+<section id="son">
+<div class="card">
+<img src="hongson.jpg">
+<h2>Hồng Son</h2>
+
+<h3>Giới thiệu</h3>
+<p>
+Tôi là người khá cố chấp và khó tính, nhưng điều đó giúp tôi kiên định
+và giải quyết vấn đề hiệu quả. Tôi thích giao tiếp và mong muốn trở thành người có ích cho xã hội.
+</p>
+
+<h3>Ưu điểm</h3>
+<p>Giao tiếp tốt</p>
+
+<h3>Nhược điểm</h3>
+<p>Nóng tính, hay quên, dễ mềm lòng</p>
+
+<h3>Sở thích</h3>
+<p>Động vật, nước, ca hát, du lịch</p>
+</div>
+</section>
+
+<!-- HỒNG NGỌC -->
+<section id="ngoc">
+<div class="card">
+<img src="hongngoc.jpg">
+<h2>Hồng Ngọc</h2>
+
+<h3>Giới thiệu</h3>
+<p>
+Mạnh mẽ bên ngoài nhưng nhạy cảm bên trong. Tôi thích học hỏi, thích được quan tâm
+và luôn sẵn sàng tha thứ.
+</p>
+
+<h3>Ưu điểm</h3>
+<p>Có kế hoạch, hòa đồng</p>
+
+<h3>Nhược điểm</h3>
+<p>Nóng tính, overthinking, nhanh chán</p>
+
+<h3>Sở thích</h3>
+<p>Du lịch, thể thao, ăn uống, nghe nhạc</p>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2 style="text-align:center">Thư viện ảnh</h2>
+
+<div class="gallery">
+<img src="hongson.jpg" onclick="openImg(this.src)">
+<img src="hongngoc.jpg" onclick="openImg(this.src)">
+<img src="g1.jpg" onclick="openImg(this.src)">
+<img src="g2.jpg" onclick="openImg(this.src)">
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="card">
+<h2>Liên hệ</h2>
+<p>📧 hongngocpy83@gmail.com</p>
+<p>📞 0342426932</p>
+<p>📞 0866847423</p>
+<p>📧 hongsonpy2008@gmail.com</p>
+<section id="contact">
+<div class="card">
+<h2>Liên hệ với chúng tôi</h2>
+
+<form onsubmit="submitForm(event)">
+    
+    <input type="text" id="name" placeholder="Họ và tên" required><br>
+    
+    <input type="email" id="email" placeholder="Email" required><br>
+    
+    <input type="text" id="phone" placeholder="Số điện thoại"><br>
+    
+    <textarea id="message" placeholder="Nhập lời nhắn..." rows="4"></textarea><br>
+    
+    <button type="submit">Gửi thông tin</button>
+</form>
+
+<div id="result" style="margin-top:20px; color:green;"></div>
+
+</div>
+</section>
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="this.style.display='none'">
+<img id="lightImg">
+</div>
+
+<footer>
+© 2026 - Portfolio Hồng Son & Hồng Ngọc
+</footer>
+<script>
+function submitForm(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    document.getElementById("result").innerHTML = 
+    "✅ Đã gửi thành công!<br>" +
+    "👤 " + name + "<br>" +
+    "📧 " + email + "<br>" +
+    "📞 " + phone + "<br>" +
+    "💬 " + message;
+
+    document.querySelector("form").reset();
+}
+function showPage(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function openImg(src){
+    document.getElementById("lightbox").style.display="flex";
+    document.getElementById("lightImg").src=src;
+}
+</script>
+</body>
+</html>
